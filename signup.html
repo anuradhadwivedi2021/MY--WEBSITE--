@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signup - E-Commerce</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* Global */
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
+    body { background: #f0f2f5; color: #333; }
+
+    /* Header & Navbar */
+    header { background: #4CAF50; color: white; padding: 15px 0; text-align: center; }
+    nav a { color: white; margin: 0 15px; font-weight: 500; text-decoration: none; transition: 0.3s; }
+    nav a:hover { text-decoration: underline; }
+
+    /* Container */
+    .container {
+      width: 100%;
+      max-width: 400px;
+      margin: 60px auto;
+      background: #fff;
+      padding: 40px 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      opacity: 0;
+      transform: translateY(50px);
+      animation: fadeInUp 1s forwards;
+    }
+
+    @keyframes fadeInUp {
+      to { opacity:1; transform: translateY(0); }
+    }
+
+    h2 { text-align: center; margin-bottom: 25px; color: #333; }
+
+    /* Form Inputs */
+    input {
+      width: 100%;
+      padding: 12px 15px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      transition: 0.3s;
+      font-size: 1rem;
+    }
+    input:focus {
+      border-color: #4CAF50;
+      box-shadow: 0 0 8px rgba(76,175,80,0.3);
+      outline: none;
+    }
+
+    /* Button */
+    button {
+      width: 100%;
+      padding: 15px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #388E3C;
+      transform: scale(1.03);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    p { text-align: center; margin-top: 20px; font-size: 0.95rem; }
+    p a { color: #4CAF50; text-decoration: none; font-weight: 500; }
+    p a:hover { text-decoration: underline; }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      margin-top: 50px;
+      padding: 20px;
+      color: #555;
+      font-size: 0.9rem;
+    }
+
+    @media(max-width: 500px) {
+      .container { margin: 40px 15px; padding: 30px 20px; }
+      nav a { margin: 0 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>MyShop</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="product.html">Products</a>
+      <a href="cart.html">Cart</a>
+      <a href="checkout.html">Checkout</a>
+      <a href="login.html">Login</a>
+    </nav>
+  </header>
+
+  <!-- Signup Form -->
+  <div class="container">
+    <h2>Signup</h2>
+    <form id="signupForm">
+      <input type="text" id="name" placeholder="Enter your name" required>
+      <input type="email" id="email" placeholder="Enter your email" required>
+      <input type="password" id="password" placeholder="Create a password" required>
+      <input type="password" id="confirmPassword" placeholder="Confirm password" required>
+      <button type="submit">Signup</button>
+    </form>
+    <p>Already have an account? <a href="login.html">Login</a></p>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 MyShop. All rights reserved.</p>
+  </footer>
+
+  <!-- JS -->
+  <script>
+    const form = document.getElementById('signupForm');
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+
+      if(password !== confirmPassword){
+        alert("❌ Passwords do not match!");
+        return;
+      }
+
+      alert("✅ Signup successful!");
+      form.reset();
+      setTimeout(()=>{ window.location.href="login.html"; }, 800);
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us - E-Commerce</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+  body{background:#f2f2f2;overflow-x:hidden;scroll-behavior:smooth;}
+
+  /* Navbar */
+  header{
+    position:sticky;
+    top:0;
+    width:100%;
+    background:#111;
+    z-index:1000;
+    box-shadow:0 2px 5px rgba(0,0,0,0.3);
+  }
+  nav{
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    padding:15px;
+  }
+  nav a{
+    color:black;
+    text-decoration:none;
+    position:relative;
+    padding:5px 0;
+    font-weight:500;
+    transition:0.3s;
+  }
+  nav a::after{
+    content:'';
+    position:absolute;
+    width:0;
+    height:2px;
+    background:#ff4d4d;
+    left:0;
+    bottom:0;
+    transition:0.3s;
+  }
+  nav a:hover::after{width:100%;}
+  nav a:active{color:#ff4d4d;}
+
+  /* Hero section */
+  .hero{
+    background:url('https://images.unsplash.com/opengraph/1x1.png?mark=https%3A%2F%2Fimages.unsplash.com%2Fopengraph%2Flogo.png&mark-w=64&mark-align=top%2Cleft&mark-pad=50&h=630&w=1200&blend=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1713646778050-2213b4140e6b%3Fcrop%3Dfaces%252Cedges%26h%3D630%26w%3D1200%26blend%3D000000%26blend-mode%3Dnormal%26blend-alpha%3D10%26mark-w%3D750%26mark-align%3Dmiddle%252Ccenter%26mark%3Dhttps%253A%252F%252Fimages.unsplash.com%252Fopengraph%252Fsearch-input.png%253Fw%253D750%2526h%253D84%2526txt%253Donline%252Bshopping%2526txt-pad%253D80%2526txt-align%253Dmiddle%25252Cleft%2526txt-color%253D%252523000000%2526txt-size%253D40%2526txt-width%253D660%2526txt-clip%253Dellipsis%2526auto%253Dformat%2526fit%253Dcrop%2526q%253D60%26auto%3Dformat%26fit%3Dcrop%26q%3D60%26ixid%3DM3wxMjA3fDB8MXxzZWFyY2h8M3x8b25saW5lJTIwc2hvcHBpbmd8ZW58MHx8fHwxNzU4MDYxMzM5fDA%26ixlib%3Drb-4.1.0&blend-w=1&auto=format&fit=crop&q=60') no-repeat center/cover;
+    height:400px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+    text-shadow:1px 1px 15px rgba(0,0,0,0.7);
+  }
+  .hero h1{
+    font-size:3em;
+    animation:fadeInDown 1s ease forwards;
+  }
+  .hero p{
+    margin-top:15px;
+    font-size:1.2em;
+    animation:fadeInUp 1s 0.5s ease forwards;
+    opacity:0;
+  }
+  .hero button{
+    margin-top:20px;
+    padding:12px 30px;
+    font-size:1em;
+    border:none;
+    background:#ff4d4d;
+    color:#fff;
+    border-radius:30px;
+    cursor:pointer;
+    transition:0.4s;
+    opacity:0;
+    animation:fadeInUp 1s 0.8s ease forwards;
+  }
+  .hero button:hover{transform:scale(1.1); background:#ff7676;}
+
+  @keyframes fadeInDown{
+    0%{opacity:0;transform:translateY(-50px);}
+    100%{opacity:1;transform:translateY(0);}
+  }
+  @keyframes fadeInUp{
+    0%{opacity:0;transform:translateY(50px);}
+    100%{opacity:1;transform:translateY(0);}
+  }
+
+  /* About Section */
+  .container{width:90%;max-width:1100px;margin:50px auto;}
+  .about-section{display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between;perspective:1500px;}
+
+  .about-card{
+    background:#fff;
+    flex:1 1 45%;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+    transform-style: preserve-3d;
+    transition: transform 0.8s;
+    cursor:pointer;
+    min-height:350px;
+    position:relative;
+    opacity:0;
+    transform:translateY(50px);
+  }
+  .about-card.visible{
+    opacity:1;
+    transform:translateY(0);
+    transition:1s ease;
+  }
+  .about-card:hover{transform: rotateY(180deg);}
+
+  .about-card .front,.about-card .back{
+    position:absolute;top:0;left:0;width:100%;height:100%;border-radius:20px;
+    backface-visibility:hidden;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:20px;text-align:center;
+  }
+
+  .about-card .front img{
+    width:100%;border-radius:15px;margin-bottom:15px;transition:transform 0.5s;
+  }
+  .about-card:hover .front img{transform:scale(1.1);}
+
+  .about-card .back{
+    background:linear-gradient(135deg, #ff758c, #ff7eb3);
+    color:#fff;transform:rotateY(180deg);line-height:1.6;
+  }
+
+  /* Footer */
+  footer{background:#111;color:#ccc;text-align:center;padding:20px;margin-top:50px;}
+
+  @media(max-width:768px){
+    .about-card{flex:1 1 100%;}
+    .hero h1{font-size:2.2em;}
+    .hero p{font-size:1em;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="product.html">Products</a>
+    <a href="cart.html">Cart</a>
+    <a href="checkout.html">Checkout</a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>About Us</h1>
+  <p>We deliver the best products with an amazing online shopping experience.</p>
+  <button>Shop Now</button>
+</div>
+
+<div class="container">
+  <div class="about-section">
+    <div class="about-card">
+      <div class="front">
+        <img src="https://images.unsplash.com/photo-1503602642458-232111445657?q=80&w=1075" alt="Mission">
+        <h3>Our Mission</h3>
+      </div>
+      <div class="back">
+        We provide high-quality products at affordable prices. Our mission is to deliver trends and essentials smoothly.
+      </div>
+    </div>
+
+    <div class="about-card">
+      <div class="front">
+        <img src="https://media.licdn.com/dms/image/v2/C4D12AQGv8IKt2aQWWg/article-cover_image-shrink_720_1280/article-cover_image-shrink_720_1280/0/1649594012348?e=2147483647&v=beta&t=CEBCOuoZCcafnGMvsUfVJTbIhBNUki4_j3Iefgjp6t8" alt="Story">
+        <h3>Our Story</h3>
+      </div>
+      <div class="back">
+        Founded in 2025, our journey began with a vision to revolutionize the online shopping experience. From the very beginning, we focused on combining quality, innovation, and customer-centric design to deliver products that truly make a difference in everyday life. Our team of passionate professionals works tirelessly to curate a collection that meets the highest standards, ensuring that every purchase is seamless, reliable, and enjoyable.
+
+Over the years, we have grown from a small startup into a trusted platform serving thousands of satisfied customers, continuously adapting to the latest trends and technologies. At the heart of our mission lies a simple principle: to empower every shopper with convenience, choice, and confidence. Our story is one of dedication, growth, and an unwavering commitment to excellence — and we’re just getting started."
+      </div>
+    </div>
+
+    <div class="about-card">
+      <div class="front">
+        <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?q=80&w=1075" alt="Values">
+        <h3>Our Values</h3>
+      </div>
+      <div class="back">
+        Customer satisfaction is our top priority. We focus on quality, trust, and excellent shopping experience.
+      </div>
+    </div>
+
+    <div class="about-card">
+      <div class="front">
+        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=1075" alt="Thank You">
+        <h3>Thank You</h3>
+      </div>
+      <div class="back">
+        Thank you for trusting us. Your support inspires us to grow and improve continuously.
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>&copy; 2025 E-Commerce Website. All rights reserved.</p>
+</footer>
+
+<script>
+  // Scroll animation for cards
+  const cards = document.querySelectorAll('.about-card');
+  window.addEventListener('scroll',()=>{
+    const triggerBottom = window.innerHeight/5*4;
+    cards.forEach(card=>{
+      const cardTop = card.getBoundingClientRect().top;
+      if(cardTop < triggerBottom){
+        card.classList.add('visible');
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
